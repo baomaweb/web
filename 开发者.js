@@ -287,7 +287,7 @@ function categoryAdCardHtml(variant) {
   var h = '';
   h += '<div class="' + cls + '">';
   h += '<ins class="adsbygoogle"\n';
-  h += '     style="display:block;width:100%;height:100%"\n';
+  h += '     style="display:block;width:100%"\n';
   h += '     data-ad-client="' + CATEGORY_AD_UNITS.client + '"\n';
   h += '     data-ad-slot="' + CATEGORY_AD_UNITS[slotKey] + '"\n';
   h += '     data-ad-format="horizontal"\n';
