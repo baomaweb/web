@@ -184,6 +184,7 @@ body {
 /* ==================== Ad Slots ==================== */
 .ad-slot {
   margin: 20px auto;
+  position: relative;
   /* min-height 92px => 内容区实际 90px（1px dashed 边框 + box-sizing:border-box），
      正好容纳 970x90 / 728x90 等常见横幅，避免底边被裁 2px */
   min-height: 92px;
@@ -200,8 +201,17 @@ body {
   overflow: hidden;
 }
 .ad-slot::before {
-  content: "Google AdSense";
-  opacity: 0.5;
+  content: "Ad";
+  position: absolute;
+  top: 6px;
+  right: 9px;
+  z-index: 3;
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--ad-text);
+  opacity: 0.55;
+  pointer-events: none;
 }
 .ad-slot--top { margin-top: 0; }
 .ad-slot--bottom { margin-bottom: 0; max-width: 960px; margin-left: auto; margin-right: auto; width: 100%; }
@@ -313,19 +323,26 @@ body {
 }
 .ad-card::before {
   content: "Ad";
+  position: absolute;
+  top: 6px;
+  right: 9px;
+  z-index: 3;
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.04em;
   color: var(--ad-text);
-  font-size: 10px;
-  opacity: 0.5;
+  opacity: 0.55;
+  pointer-events: none;
 }
 .ad-card ins.adsbygoogle {
   /* 绝对定位于格子内部：AdSense 运行时会给 ins 注入 inline 高度（如 600px），
      若按普通流渲染会把 grid 行高撑大、导致广告格子变形。
      脱离文档流后，格子尺寸完全由 grid 轨道决定，广告内容只负责填充。 */
   position: absolute;
-  top: 0;
+  top: 50%;
   left: 0;
+  transform: translateY(-50%);
   width: 100%;
-  height: 100%;
   display: block;
   border: 0;
 }
@@ -574,12 +591,6 @@ body {
   grid-column: 4 / span 2;
   aspect-ratio: auto;
   align-self: stretch;
-}
-
-/* Hide placeholder label once a real AdSense unit is rendered */
-.ad-slot:has(ins.adsbygoogle)::before,
-.ad-card:has(ins.adsbygoogle)::before {
-  content: none;
 }
 
 /* ==================== Responsive Ad Degradation ==================== */
